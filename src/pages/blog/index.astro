@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const counts = new Map<string, number>();
+posts.forEach((p) => p.data.tags.forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+---
+<Base title="Blog">
+  <h1>Blog</h1>
+  <p class="note">Notes and thoughts on research and engineering. Earlier posts were first published on <a href="https://blog.csdn.net/Keitheasun" target="_blank" rel="noopener">CSDN</a>.</p>
+  <div class="filters">
+    <button class="on" data-tag="">All <span>{posts.length}</span></button>
+    {tags.map(([t, n]) => <button data-tag={t}>{t} <span>{n}</span></button>)}
+  </div>
+  <ul class="posts">
+    {posts.map((p) => (
+      <li data-tags={p.data.tags.join('|')}>
+        <time>{p.data.date.toISOString().slice(0, 10)}</time>
+        <div>
+          <a href={`${base}/blog/${p.id}/`}>{p.data.title}</a>
+          {p.data.tags.length > 0 && <div class="desc">{p.data.tags.join(' · ')}</div>}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.filters button');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.classList.toggle('on', x === b));
+      const t = b.dataset.tag;
+      document.querySelectorAll<HTMLElement>('.posts li').forEach((li) => {
+        li.hidden = !!t && !(li.dataset.tags ?? '').split('|').includes(t);
+      });
+    }));
+  </script>
+</Base>
