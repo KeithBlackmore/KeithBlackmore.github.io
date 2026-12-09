@@ -5,7 +5,10 @@ export type Pub = {
   venue: string;
   year: number;
   topic: string;
+  topicZh?: string;
+  venueZh?: string;
   summary?: string;
+  summaryZh?: string;
   links?: { label: string; href: string }[];
   selected?: boolean;
 };
@@ -19,6 +22,9 @@ export const publications: Pub[] = [
     venue: 'arXiv preprint',
     year: 2026,
     topic: 'Robot Learning',
+    topicZh: '机器人学习',
+    venueZh: 'arXiv 预印本',
+    summaryZh: '在 MPC 中嵌入神经运动学模型，并由大模型根据语言调节控制参数，让铰接式履带机器人在非连续地形上自主通行；下台阶的通过质量提升 71%。',
     summary:
       'A neural kinematic model inside MPC, tuned from language by an LLM, lets articulated tracked robots cross discontinuous terrain; stair-descent traversal quality improves by 71%.',
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2609.13083' }],
@@ -30,6 +36,9 @@ export const publications: Pub[] = [
     venue: 'arXiv preprint',
     year: 2026,
     topic: 'World Model',
+    topicZh: '世界模型',
+    venueZh: 'arXiv 预印本',
+    summaryZh: '一个对动作敏感的世界模型：让不同动作序列对应的未来保持可区分，使长程推演忠实于所执行的动作；在 Minecraft 中通过闭环规划验证。',
     summary:
       'A world model that keeps the futures of different action sequences apart, so long-horizon rollouts stay faithful to the actions taken; evaluated with closed-loop planning in Minecraft.',
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2607.26712' }],
@@ -41,6 +50,9 @@ export const publications: Pub[] = [
     venue: 'IEEE International Conference on Robotics and Automation (ICRA)',
     year: 2026,
     topic: 'Agent',
+    topicZh: '智能体',
+    venueZh: 'IEEE 国际机器人与自动化会议（ICRA）',
+    summaryZh: '机器人摄影师：把审美目标转化为几何约束，并在 3D 高斯泼溅构建的世界模型中预演拍摄，再一次拍出想要的照片。',
     summary:
       'A robot photographer that turns aesthetic goals into geometric constraints and rehearses shots in a 3D Gaussian Splatting world model before taking them.',
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2603.22796' }],
@@ -52,6 +64,8 @@ export const publications: Pub[] = [
     venue: 'arXiv preprint',
     year: 2026,
     topic: 'Vision',
+    topicZh: '视觉',
+    venueZh: 'arXiv 预印本',
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2610.41310' }],
   },
 ];

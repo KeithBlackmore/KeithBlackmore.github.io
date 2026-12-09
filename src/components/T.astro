@@ -1,0 +1,10 @@
+---
+// 双语文本：<T en="..." zh="..." />，html 为 true 时允许内嵌 <b>/<i> 等标签
+interface Props { en: string; zh?: string; html?: boolean }
+const { en, zh = en, html = false } = Astro.props;
+---
+{html ? (
+  <><span data-l="en" set:html={en} /><span data-l="zh" set:html={zh} /></>
+) : (
+  <><span data-l="en">{en}</span><span data-l="zh">{zh}</span></>
+)}

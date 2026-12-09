@@ -3,15 +3,16 @@ import '../styles/global.css';
 import 'katex/dist/katex.min.css';
 import { profile } from '../data/profile';
 import Sky from '../components/Sky.astro';
+import T from '../components/T.astro';
 interface Props { title?: string; description?: string; banner?: boolean }
 const { title, description = `${profile.name}: ${profile.interests.join(', ')}`, banner = false } = Astro.props;
 const showBanner = banner && !!profile.banner;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = [
-  { href: '/', label: 'About' },
-  { href: '/publications/', label: 'Publications' },
-  { href: '/experience/', label: 'Experience' },
-  { href: '/blog/', label: 'Blog' },
+  { href: '/', label: 'About', zh: '关于' },
+  { href: '/publications/', label: 'Publications', zh: '论文' },
+  { href: '/experience/', label: 'Experience', zh: '经历' },
+  { href: '/blog/', label: 'Blog', zh: '博客' },
 ];
 const path = Astro.url.pathname.replace(base, '') || '/';
 const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -24,6 +25,14 @@ const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(
     <title>{title ? `${title} | ${profile.name}` : `${profile.name} (${profile.nameZh})`}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        var l = localStorage.getItem('lang');
+        if (!l) l = /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
+        document.documentElement.setAttribute('data-lang', l);
+        document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      })();
+    </script>
   </head>
   <body class:list={[{ 'has-banner': showBanner }]}>
     <div class="backdrop" aria-hidden="true">
@@ -37,8 +46,9 @@ const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(
         <a class="brand" href={`${base}/`}>{profile.name}</a>
         <nav>
           {nav.map((n) => (
-            <a href={`${base}${n.href}`} class={active(n.href) ? 'active' : ''}>{n.label}</a>
+            <a href={`${base}${n.href}`} class={active(n.href) ? 'active' : ''}><T en={n.label} zh={n.zh} /></a>
           ))}
+          <button id="lang-toggle" type="button" aria-label="Switch language / 切换语言"><T en="中文" zh="EN" /></button>
         </nav>
       </div>
     </header>
@@ -48,5 +58,14 @@ const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(
       © {new Date().getFullYear()} {profile.name} · <a href={`mailto:${profile.email}`}>{profile.email}</a>
     </footer>
     <Sky />
+    <script>
+      const btn = document.getElementById('lang-toggle');
+      btn?.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+        document.documentElement.setAttribute('data-lang', next);
+        document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
+        localStorage.setItem('lang', next);
+      });
+    </script>
   </body>
 </html>

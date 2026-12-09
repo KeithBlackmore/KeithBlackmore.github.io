@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PubList from '../components/PubList.astro';
+import T from '../components/T.astro';
 import { publications } from '../data/publications';
 ---
 <Base title="Publications">
-  <h1>Publications</h1>
-  <p class="note">* equal contribution. Full list on <a href="https://scholar.google.com/citations?user=jVFWR-oAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+  <h1><T en="Publications" zh="论文" /></h1>
+  <p class="note">
+    <T en="* equal contribution. Full list on " zh="* 表示共同一作。完整列表见 " />
+    <a href="https://scholar.google.com/citations?user=jVFWR-oAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.
+  </p>
   <PubList pubs={publications} />
 </Base>

@@ -158,3 +158,11 @@ body.has-banner .site-header nav a.active, body.has-banner .site-header nav a:ho
   .banner { height: 42vh; background-position: 42% 20%; }
   body.has-banner main.wrap { margin-top: -60px; border-radius: 18px 18px 0 0; }
 }
+
+/* Language toggle: html[data-lang] decides which [data-l] copy shows */
+html:not([data-lang="zh"]) [data-l="zh"], html[data-lang="zh"] [data-l="en"] { display: none !important; }
+#lang-toggle { font: inherit; font-size: .82rem; line-height: 1; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--muted); }
+#lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+body.has-banner #lang-toggle { color: #fff; border-color: rgba(255, 255, 255, .6); text-shadow: 0 1px 8px rgba(0, 20, 60, .45); }
+nav { align-items: center; }

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PubList from '../components/PubList.astro';
+import T from '../components/T.astro';
 import { profile, news } from '../data/profile';
 import { publications } from '../data/publications';
 import { getCollection } from 'astro:content';
@@ -15,43 +16,63 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     <img src={`${base}/${profile.avatar}`} alt={profile.name} />
     <div>
       <h1>{profile.name} <span class="muted" style="font-weight:400">{profile.nameZh}</span></h1>
-      <p class="sub">{profile.title}, {profile.affiliation}</p>
-      <!-- 简介：直接改下面这段 -->
-      <p>
-        I'm a master's student in Artificial Intelligence at Tsinghua University and currently an agentic
-        robot intern at Light Origins.
-        I work on <b>embodied AI</b>, mainly <b>world models</b>, <b>agentic robots</b> and <b>robot learning</b>,
-        and I enjoy building across the whole stack, from hardware and control to data and models.
-      </p>
-      <p>
-        I'm confident that general-purpose robots are coming, and I want to help build them: robots that
-        understand the world, reason about what to do, and act reliably in everyday environments.
-      </p>
-      <p>
-        I grew up in Guangdong and did my undergrad in mechanical engineering at Shenzhen University, where I was part of the RoboMaster
-        team.
-      </p>
-      <p>
-        Outside research I love history, culture and the humanities. I swim, run and surf, play CS2, and
-        listen to a lot of rock; I used to play bass in a band. My favorite anime is <i>Cowboy Bebop</i>.
-      </p>
-      <ul class="chips">{profile.interests.map((i) => <li>{i}</li>)}</ul>
-      <div class="links">{profile.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</div>
+      <p class="sub"><T en={profile.title} zh={profile.titleZh} /></p>
+
+      <!-- 英文简介 -->
+      <div data-l="en">
+        <p>
+          I'm a master's student in Artificial Intelligence at Tsinghua University and currently an agentic
+          robot intern at Light Origins.
+          I work on <b>embodied AI</b>, mainly <b>world models</b>, <b>agentic robots</b> and <b>robot learning</b>,
+          and I enjoy building across the whole stack, from hardware and control to data and models.
+        </p>
+        <p>
+          I'm confident that general-purpose robots are coming, and I want to help build them: robots that
+          understand the world, reason about what to do, and act reliably in everyday environments.
+        </p>
+        <p>
+          I grew up in Guangdong and did my undergrad in mechanical engineering at Shenzhen University, where I was part of the RoboMaster
+          team.
+        </p>
+        <p>
+          Outside research I love history, culture and the humanities. I swim, run and surf, play CS2, and
+          listen to a lot of rock; I used to play bass in a band. My favorite anime is <i>Cowboy Bebop</i>.
+        </p>
+      </div>
+
+      <!-- 中文简介 -->
+      <div data-l="zh">
+        <p>
+          我是清华大学人工智能方向的硕士生，目前在亮源新创（Light Origins）做 Agentic Robot 实习。
+          我的研究方向是<b>具身智能</b>，主要关注<b>世界模型</b>、<b>智能体机器人</b>和<b>机器人学习</b>，
+          喜欢从硬件、控制一路做到数据和模型，打通整条技术链路。
+        </p>
+        <p>
+          我对通用机器人充满信心，也希望亲手把它做出来：让机器人理解世界、想清楚该做什么，并在日常环境中可靠地完成任务。
+        </p>
+        <p>我在广东长大，本科就读于深圳大学机械工程专业，期间是 RoboMaster 战队的一员。</p>
+        <p>
+          科研之外，我喜欢历史、文化和人文；平时游泳、跑步、冲浪，也玩 CS2；爱听摇滚，曾经在乐队当过贝斯手。最喜欢的动漫是《星际牛仔》。
+        </p>
+      </div>
+
+      <ul class="chips">{profile.interests.map((i, k) => <li><T en={i} zh={profile.interestsZh[k]} /></li>)}</ul>
+      <div class="links">{profile.links.map((l) => <a href={l.href} target="_blank" rel="noopener"><T en={l.label} zh={l.labelZh ?? l.label} /></a>)}</div>
     </div>
   </section>
 
-  <h2>News</h2>
+  <h2><T en="News" zh="动态" /></h2>
   <ul class="news">
-    {news.map((n) => <li><span class="date">{n.date}</span><span set:html={n.text} /></li>)}
+    {news.map((n) => <li><span class="date"><T en={n.date} zh={n.dateZh ?? n.date} /></span><span><T en={n.text} zh={n.zh} html /></span></li>)}
   </ul>
 
-  <h2>Selected Publications</h2>
+  <h2><T en="Selected Publications" zh="代表论文" /></h2>
   <PubList pubs={selected} showSummary={false} />
-  <p class="note"><a href={`${base}/publications/`}>All publications →</a></p>
+  <p class="note"><a href={`${base}/publications/`}><T en="All publications →" zh="全部论文 →" /></a></p>
 
   {posts.length > 0 && (
     <>
-      <h2>Recent Posts</h2>
+      <h2><T en="Recent Posts" zh="最近文章" /></h2>
       <ul class="posts">
         {posts.map((p) => (
           <li>
@@ -63,6 +84,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     </>
   )}
 
-  <h2>Contact</h2>
-  <p>The best way to reach me is by email: <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+  <h2><T en="Contact" zh="联系方式" /></h2>
+  <p><T en="The best way to reach me is by email: " zh="最方便的联系方式是邮件：" /><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
 </Base>
