@@ -17,6 +17,16 @@ export const me = 'Zhenfeng Gan';
 
 export const publications: Pub[] = [
   {
+    title: 'TerraPlan: An Agentic Terrain Adaptation Framework for Robot Navigation Across Platforms',
+    authors: ['Zhenfeng Gan*', 'ZhongYang Wu*', 'Zilong Chen*', 'Yanbo Chen', 'Xueqian Wang', 'Houde Liu'],
+    venue: 'arXiv preprint',
+    year: 2026,
+    topic: 'Robot Navigation',
+    summary: 'TerraPlan learns how much effort it takes to cross different terrain and replans after probing uncertain ground. We tested it on a wheeled vehicle, a quadruped and an articulated tracked robot.',
+    links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2612.34900' }, { label: 'HTML', href: 'https://arxiv.org/html/2612.34900v1' }],
+    selected: true,
+  },
+  {
     title: 'Language-Guided Terrain-Adaptive Neural MPC for Autonomous Traversal of Articulated Tracked Robots',
     authors: ['Zhenfeng Gan*', 'Yanbo Chen*', 'Lirong Che', 'Yongyi Ma', 'Rongkai Zhu', 'Xueqian Wang'],
     venue: 'arXiv preprint',
